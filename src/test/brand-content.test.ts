@@ -86,7 +86,7 @@ describe("brand content", () => {
       "台東各夜市",
     );
     expect(items.map((i) => i.text)).toContain("南投家樂福夜市");
-    expect(items).toHaveLength(27);
+    expect(items).toHaveLength(28);
   });
 
   it("keeps the pop-up stalls separate from fixed stalls", () => {

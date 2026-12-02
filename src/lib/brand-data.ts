@@ -173,6 +173,7 @@ export const regions: readonly Region[] = [
       { text: "五華夜市" },
       { text: "蘆洲得勝街76號" },
       { text: "桃園夜市：桃園區北埔路133號路口" },
+      { text: "桃園市桃園區中平路109號" },
       { text: "竹中口", day: "週一" },
       { text: "竹北興希望社區", day: "週二" },
       { text: "新埔", day: "週三" },

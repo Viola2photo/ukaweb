@@ -169,6 +169,7 @@ export const regions: readonly Region[] = [
   {
     name: "北部",
     items: [
+      { text: "基隆愛四夜市屈臣氏對面" },
       { text: "南雅夜市：南雅東路52號對面" },
       { text: "五華夜市" },
       { text: "蘆洲得勝街76號" },

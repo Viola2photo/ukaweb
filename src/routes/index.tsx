@@ -355,6 +355,20 @@ function Index() {
                 </Button>
               </div>
               <div className="card new-product rise">
+                <div className="np-chars" aria-hidden="false">
+                  <img
+                    className="np-uncle"
+                    src={newProduct.characters.uncle}
+                    alt={newProduct.characters.uncleAlt}
+                    loading="lazy"
+                  />
+                  <img
+                    className="np-mascot bob"
+                    src={newProduct.characters.mascot}
+                    alt={newProduct.characters.mascotAlt}
+                    loading="lazy"
+                  />
+                </div>
                 <div className="np-text">
                   <span className="np-tag">{newProduct.tag}</span>
                   <h3>{newProduct.name}</h3>

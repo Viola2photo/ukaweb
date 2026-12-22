@@ -2013,8 +2013,8 @@
 
 .new-product {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 32px;
+  grid-template-columns: 210px minmax(0, 1fr) 220px;
+  gap: 28px;
   align-items: center;
   margin-top: 28px;
   padding: 24px 28px;
@@ -2060,5 +2060,33 @@
   .new-product .fb-video {
     width: min(100%, 260px);
     margin-inline: auto;
+  }
+}
+
+.np-chars {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.np-uncle {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(5px 6px 0 rgb(35 24 21 / 0.25));
+}
+.np-mascot {
+  position: absolute;
+  left: -14%;
+  bottom: -6%;
+  width: 52%;
+  height: auto;
+  filter: drop-shadow(4px 5px 0 rgb(35 24 21 / 0.25));
+}
+@media (max-width: 700px) {
+  .np-chars {
+    width: min(240px, 80%);
+    margin-inline: auto;
+  }
+  .np-mascot {
+    left: -6%;
   }
 }

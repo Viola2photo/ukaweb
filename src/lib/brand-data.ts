@@ -166,6 +166,12 @@ export const newProduct = {
   unitPrice: 25,
   description:
     "一顆抵兩顆大小，淋上大叔自己調的基隆風味甜辣醬。有客人試吃完還說：「加醬更好吃！」",
+  characters: {
+    uncle: img("siumai-uncle.webp"),
+    uncleAlt: "Q版鱈魚大叔開心吃蒸香大燒邁",
+    mascot: img("siumai-mascot.webp"),
+    mascotAlt: "抱著蒸香大燒邁的炸鱈花枝角色",
+  },
   availability: "南雅夜市先賣，其他點位尚未開賣",
   video: {
     facebookUrl: "https://www.facebook.com/reel/1166810409156277/",

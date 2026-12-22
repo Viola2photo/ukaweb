@@ -665,6 +665,32 @@ export const featuredStores: readonly FeaturedStore[] = [
     signature: "冠軍雙拼",
     tags: ["烏卡港", "夜市美食", "桃園", "桃園美食", "桃園觀光夜市", "桃園夜市", "中壢", "中壢美食", "中壢夜市"],
   },
+  {
+    slug: "taoyuan-zhongping",
+    name: "桃園中平路店",
+    image: img("p-duo.jpg"),
+    imageAlt: "鱈魚大叔冠軍雙拼，鱈花枝與墨魚燒",
+    city: "桃園市",
+    district: "桃園區",
+    address: "桃園市桃園區中平路109號",
+    nearby: "中平路109號，隔壁就是加盟主經營的手機行",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("桃園市桃園區中平路109號"),
+    facebookVideoUrl: "https://www.facebook.com/reel/4710554055891247/",
+    intro: [
+      "桃園的鄉親啊！鱈魚大叔又有新據點啦！這次大叔來到桃園中平路，這個新點位有點不一樣，不只是賣炸物，未來還有更多發展的可能！",
+      "桃園的好朋友們，經過中平路時，記得來交關一下，用新台幣鼓勵認真打拚的老闆啦！",
+    ],
+    highlightsTitle: "這個點位有點不一樣",
+    highlights: [
+      "手機行老闆斜槓賣美食：加盟主本身就在隔壁經營手機行，手機有問題可以找老闆，肚子餓了也可以找老闆，通通照顧到！",
+      "小攤位，大空間：除了門口的販售區，店內還有相當大的空間，未來可以增設座位、開發吃得飽的餐點，朝複合式經營發展。",
+      "做生意，收入來源不嫌多：大叔一直鼓勵夥伴們，在顧好基本收入的同時，也要善用自己的資源，為自己創造更多收入的可能性。",
+    ],
+    signature: "冠軍雙拼",
+    tags: ["鱈魚大叔", "桃園", "中平路美食", "斜槓創業", "複合式經營", "呷尬併軌"],
+  },
 ];
 
 // Questions answered on every store page and in its FAQPage JSON-LD.

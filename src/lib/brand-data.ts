@@ -166,11 +166,11 @@ export const newProduct = {
   unitPrice: 25,
   description:
     "一顆抵兩顆大小，淋上大叔自己調的基隆風味甜辣醬。有客人試吃完還說：「加醬更好吃！」",
-  availability: "湳雅夜市優先開賣",
+  availability: "南雅夜市先賣，其他點位尚未開賣",
   video: {
     facebookUrl: "https://www.facebook.com/reel/1166810409156277/",
     cover: img("video-new-siumai.jpg"),
-    coverAlt: "鱈魚大叔新品蒸香大燒邁，一顆 25 元，湳雅夜市優先開賣",
+    coverAlt: "鱈魚大叔新品蒸香大燒邁，一顆 25 元，南雅夜市先賣，其他點位尚未開賣",
     title: "鱈魚大叔新品蒸香大燒邁影片",
   },
 } as const;
@@ -356,7 +356,7 @@ export const faq = [
   },
   {
     q: "蒸香大燒邁是什麼？哪裡買得到？",
-    a: `${newProduct.name}是鱈魚大叔的新品，${newProduct.description}${newProduct.price}。目前${newProduct.availability}，其他點位出發前歡迎先聯絡確認。`,
+    a: `${newProduct.name}是鱈魚大叔的新品，${newProduct.description}${newProduct.price}。目前${newProduct.availability}，也還沒列入菜單表，出發前歡迎先聯絡確認。`,
   },
   {
     q: "哪裡可以吃到鱈魚大叔？",

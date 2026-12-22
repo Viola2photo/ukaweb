@@ -188,6 +188,7 @@ export type ShowcaseItem = Omit<Product, "prices"> & {
   priceLines?: readonly { label: string; value?: number; big?: boolean }[];
   note?: string;
   characters?: { top: Mascot; bottom: Mascot };
+  cornerMascot?: Mascot;
   video?: { facebookUrl: string; cover: string; coverAlt: string; title: string };
 };
 
@@ -205,7 +206,8 @@ export const showcase: readonly ShowcaseItem[] = [
       { label: "兩顆起賣", big: true },
     ],
     note: newProduct.availability,
-    // Q-version characters are paused for now; re-add `characters: newProduct.characters` to show them again.
+    // The uncle character is paused; re-add `characters: newProduct.characters` to show both again.
+    cornerMascot: newProduct.characters.bottom,
     video: newProduct.video,
   },
 ];

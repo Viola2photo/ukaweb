@@ -268,7 +268,7 @@ function Index() {
                     mascot && <img className="detail-mascot bob" src={mascot.image} alt="" />
                   )}
                 </div>
-                <div>
+                <div className="detail-text">
                   <div className="detail-no rise">0{productIndex + 1}</div>
                   <h2 className="rise d1">{product.name}</h2>
                   <p className="sub rise d1">{product.subtitle}</p>
@@ -295,6 +295,13 @@ function Index() {
                         ))}
                   </div>
                   {product.note && <p className="detail-note rise d3">{product.note}</p>}
+                  {product.cornerMascot && (
+                    <img
+                      className="detail-corner bob"
+                      src={product.cornerMascot.image}
+                      alt={product.cornerMascot.alt}
+                    />
+                  )}
                   <div className="detail-actions">
                     {product.cross && (
                       <Button variant="brand" onClick={() => setShowCross(!showCross)}>

@@ -166,11 +166,11 @@ export const newProduct = {
   unitPrice: 25,
   description:
     "一顆抵兩顆大小，淋上大叔自己調的基隆風味甜辣醬。有客人試吃完還說：「加醬更好吃！」",
+  poster: img("p-siumai.jpg"),
+  posterAlt: "蒸香大燒邁新登場海報，附兩位 Q 版角色",
   characters: {
-    uncle: img("siumai-uncle.webp"),
-    uncleAlt: "Q版鱈魚大叔開心吃蒸香大燒邁",
-    mascot: img("siumai-mascot.webp"),
-    mascotAlt: "抱著蒸香大燒邁的炸鱈花枝角色",
+    top: { image: img("siumai-uncle.webp"), alt: "Q版鱈魚大叔開心吃蒸香大燒邁" },
+    bottom: { image: img("siumai-mascot.webp"), alt: "抱著蒸香大燒邁的炸鱈花枝角色" },
   },
   availability: "南雅夜市先賣，其他點位尚未開賣",
   video: {
@@ -180,6 +180,35 @@ export const newProduct = {
     title: "鱈魚大叔新品蒸香大燒邁影片",
   },
 } as const;
+
+// Everything shown in the product tabs and detail card: the five sized products
+// plus the per-piece new item. The menu table and price structured data use `products` only.
+export type ShowcaseItem = Omit<Product, "prices"> & {
+  prices?: Product["prices"];
+  priceLines?: readonly { label: string; value: number }[];
+  note?: string;
+  characters?: { top: Mascot; bottom: Mascot };
+  video?: { facebookUrl: string; cover: string; coverAlt: string; title: string };
+};
+
+export const showcase: readonly ShowcaseItem[] = [
+  ...products,
+  {
+    id: "siumai",
+    name: newProduct.name,
+    subtitle: "一顆抵兩顆・基隆風味甜辣醬",
+    description: newProduct.description,
+    image: newProduct.poster,
+    alt: newProduct.posterAlt,
+    priceLines: [
+      { label: "一顆", value: newProduct.unitPrice },
+      { label: "兩顆起賣", value: newProduct.unitPrice * 2 },
+    ],
+    note: newProduct.availability,
+    characters: newProduct.characters,
+    video: newProduct.video,
+  },
+];
 
 export const priceSizes = ["小份", "大份", "特大"] as const;
 export const menuTip = "人氣 No.1 冠軍雙拼推薦吃法：芥末沙拉搭微辣「黯然銷粉」，再加酸甜酸黃瓜。";

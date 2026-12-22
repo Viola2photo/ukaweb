@@ -15,7 +15,7 @@ import {
   mascotGallery,
   menuDownload,
   menuTip,
-  newProduct,
+  showcase,
   philosophy,
   anniversaryVideo,
   creed,
@@ -128,7 +128,7 @@ function Index() {
     setProductIndex(index);
     setShowCross(false);
   };
-  const product = products[productIndex];
+  const product = showcase[productIndex];
   const step = steps[stepIndex];
   if (!product || !step) return null;
   const crossOn = showCross && !!product.cross;
@@ -228,7 +228,7 @@ function Index() {
 
             <div hidden={mode !== "products"} id="products">
               <div className="tabs" role="group" aria-label="選擇招牌品項">
-                {products.map((p, i) => (
+                {showcase.map((p, i) => (
                   <Button
                     key={p.id}
                     variant="tab"
@@ -245,9 +245,28 @@ function Index() {
               <div className="card detail has-video">
               <article className="detail-main" key={`${product.id}-${crossOn}`}>
                 <div className="detail-photo">
-                  <img className="photo pop" src={photo} alt={photoAlt} />
+                  <img
+                    className={`photo pop${product.characters ? " wide" : ""}`}
+                    src={photo}
+                    alt={photoAlt}
+                  />
                   {product.tag && <span className="tag rise">{product.tag}</span>}
-                  {mascot && <img className="detail-mascot bob" src={mascot.image} alt="" />}
+                  {product.characters ? (
+                    <>
+                      <img
+                        className="detail-char top bob"
+                        src={product.characters.top.image}
+                        alt={product.characters.top.alt}
+                      />
+                      <img
+                        className="detail-char bottom bob2"
+                        src={product.characters.bottom.image}
+                        alt={product.characters.bottom.alt}
+                      />
+                    </>
+                  ) : (
+                    mascot && <img className="detail-mascot bob" src={mascot.image} alt="" />
+                  )}
                 </div>
                 <div>
                   <div className="detail-no rise">0{productIndex + 1}</div>
@@ -255,13 +274,21 @@ function Index() {
                   <p className="sub rise d1">{product.subtitle}</p>
                   <p className="text rise d2">{text}</p>
                   <div className="prices rise d3">
-                    {priceSizes.map((size, i) => (
-                      <div key={size}>
-                        <small>{size}</small>
-                        <b>{product.prices[i]}</b>
-                      </div>
-                    ))}
+                    {product.priceLines
+                      ? product.priceLines.map((line) => (
+                          <div key={line.label}>
+                            <small>{line.label}</small>
+                            <b>{line.value}</b>
+                          </div>
+                        ))
+                      : priceSizes.map((size, i) => (
+                          <div key={size}>
+                            <small>{size}</small>
+                            <b>{product.prices?.[i]}</b>
+                          </div>
+                        ))}
                   </div>
+                  {product.note && <p className="detail-note rise d3">{product.note}</p>}
                   <div className="detail-actions">
                     {product.cross && (
                       <Button variant="brand" onClick={() => setShowCross(!showCross)}>
@@ -273,7 +300,7 @@ function Index() {
                       size="icon"
                       aria-label="上一款"
                       onClick={() =>
-                        pickProduct((productIndex + products.length - 1) % products.length)
+                        pickProduct((productIndex + showcase.length - 1) % showcase.length)
                       }
                     >
                       <ChevronLeft />
@@ -282,7 +309,7 @@ function Index() {
                       variant="inkline"
                       size="icon"
                       aria-label="下一款"
-                      onClick={() => pickProduct((productIndex + 1) % products.length)}
+                      onClick={() => pickProduct((productIndex + 1) % showcase.length)}
                     >
                       <ChevronRight />
                     </Button>
@@ -290,10 +317,11 @@ function Index() {
                 </div>
               </article>
                 <FacebookVideo
-                  url={productVideo.facebookUrl}
-                  cover={productVideo.cover}
-                  coverAlt={productVideo.coverAlt}
-                  title={productVideo.title}
+                  key={product.video ? product.id : "tasting"}
+                  url={(product.video ?? productVideo).facebookUrl}
+                  cover={(product.video ?? productVideo).cover}
+                  coverAlt={(product.video ?? productVideo).coverAlt}
+                  title={(product.video ?? productVideo).title}
                   where="menu-detail"
                 />
               </div>
@@ -353,36 +381,6 @@ function Index() {
                     {menuDownload.label}
                   </a>
                 </Button>
-              </div>
-              <div className="card new-product rise">
-                <div className="np-chars" aria-hidden="false">
-                  <img
-                    className="np-uncle"
-                    src={newProduct.characters.uncle}
-                    alt={newProduct.characters.uncleAlt}
-                    loading="lazy"
-                  />
-                  <img
-                    className="np-mascot bob"
-                    src={newProduct.characters.mascot}
-                    alt={newProduct.characters.mascotAlt}
-                    loading="lazy"
-                  />
-                </div>
-                <div className="np-text">
-                  <span className="np-tag">{newProduct.tag}</span>
-                  <h3>{newProduct.name}</h3>
-                  <p className="np-price">{newProduct.price}</p>
-                  <p>{newProduct.description}</p>
-                  <p className="np-note">{newProduct.availability}</p>
-                </div>
-                <FacebookVideo
-                  url={newProduct.video.facebookUrl}
-                  cover={newProduct.video.cover}
-                  coverAlt={newProduct.video.coverAlt}
-                  title={newProduct.video.title}
-                  where="new-product"
-                />
               </div>
               <SocialLinks
                 variant="line"

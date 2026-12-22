@@ -11,6 +11,7 @@ import {
   contact,
   faq,
   newProduct,
+  showcase,
   existingBusiness,
   creed,
   flashStalls,
@@ -205,5 +206,13 @@ describe("new product", () => {
     expect(newProduct.name).toBe("蒸香大燒邁");
     expect(newProduct.unitPrice).toBe(25);
     expect(faq.find((i) => i.q.includes("蒸香大燒邁"))?.a).toContain("兩顆起賣 50 元");
+  });
+});
+
+describe("showcase", () => {
+  it("adds 蒸香大燒邁 after 牛蒡鱈魚燒 without putting it in the sized menu table", () => {
+    expect(showcase.map((p) => p.name).slice(-2)).toEqual(["牛蒡鱈魚燒", "蒸香大燒邁"]);
+    expect(showcase.at(-1)?.priceLines?.map((l) => l.value)).toEqual([25, 50]);
+    expect(products.some((p) => p.name === "蒸香大燒邁")).toBe(false);
   });
 });

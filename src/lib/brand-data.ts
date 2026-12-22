@@ -174,7 +174,7 @@ export const regions: readonly Region[] = [
       { text: "五華夜市" },
       { text: "蘆洲得勝街76號" },
       { text: "桃園夜市：桃園區北埔路133號路口" },
-      { text: "桃園市桃園區中平路109號" },
+      { text: "桃園市桃園區中平路109號", hours: "營業時間 15:00–20:00" },
       { text: "竹中口", day: "週一" },
       { text: "竹北興希望社區", day: "週二" },
       { text: "新埔", day: "週三" },
@@ -674,6 +674,7 @@ export const featuredStores: readonly FeaturedStore[] = [
     district: "桃園區",
     address: "桃園市桃園區中平路109號",
     nearby: "中平路109號，隔壁就是加盟主經營的手機行",
+    hours: "營業時間 15:00–20:00",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=" +
       encodeURIComponent("桃園市桃園區中平路109號"),

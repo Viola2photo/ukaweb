@@ -188,3 +188,13 @@ describe("store hashtags", () => {
     }
   });
 });
+
+describe("short-hours stall", () => {
+  it("shows 桃園中平路 as open 15:00–20:00 on the list and its store page", () => {
+    const item = regions.flatMap((r) => r.items).find((i) => i.text.includes("中平路109號"));
+    expect(item?.hours).toBe("營業時間 15:00–20:00");
+    expect(featuredStores.find((s) => s.slug === "taoyuan-zhongping")?.hours).toBe(
+      "營業時間 15:00–20:00",
+    );
+  });
+});

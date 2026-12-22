@@ -212,7 +212,8 @@ describe("new product", () => {
 describe("showcase", () => {
   it("adds 蒸香大燒邁 after 牛蒡鱈魚燒 without putting it in the sized menu table", () => {
     expect(showcase.map((p) => p.name).slice(-2)).toEqual(["牛蒡鱈魚燒", "蒸香大燒邁"]);
-    expect(showcase.at(-1)?.priceLines?.map((l) => l.value)).toEqual([25, 50]);
+    expect(showcase.at(-1)?.priceLines?.map((l) => l.label)).toEqual(["一顆", "兩顆起賣"]);
+    expect(showcase.at(-1)?.priceLines?.map((l) => l.value)).toEqual([25, undefined]);
     expect(products.some((p) => p.name === "蒸香大燒邁")).toBe(false);
   });
 });

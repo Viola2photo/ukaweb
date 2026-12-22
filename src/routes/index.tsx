@@ -276,9 +276,15 @@ function Index() {
                   <div className="prices rise d3">
                     {product.priceLines
                       ? product.priceLines.map((line) => (
-                          <div key={line.label}>
-                            <small>{line.label}</small>
-                            <b>{line.value}</b>
+                          <div key={line.label} className={line.big ? "price-big" : undefined}>
+                            {line.big ? (
+                              <b>{line.label}</b>
+                            ) : (
+                              <>
+                                <small>{line.label}</small>
+                                <b>{line.value}</b>
+                              </>
+                            )}
                           </div>
                         ))
                       : priceSizes.map((size, i) => (

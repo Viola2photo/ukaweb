@@ -185,7 +185,7 @@ export const newProduct = {
 // plus the per-piece new item. The menu table and price structured data use `products` only.
 export type ShowcaseItem = Omit<Product, "prices"> & {
   prices?: Product["prices"];
-  priceLines?: readonly { label: string; value: number }[];
+  priceLines?: readonly { label: string; value?: number; big?: boolean }[];
   note?: string;
   characters?: { top: Mascot; bottom: Mascot };
   video?: { facebookUrl: string; cover: string; coverAlt: string; title: string };
@@ -202,10 +202,10 @@ export const showcase: readonly ShowcaseItem[] = [
     alt: newProduct.posterAlt,
     priceLines: [
       { label: "一顆", value: newProduct.unitPrice },
-      { label: "兩顆起賣", value: newProduct.unitPrice * 2 },
+      { label: "兩顆起賣", big: true },
     ],
     note: newProduct.availability,
-    characters: newProduct.characters,
+    // Q-version characters are paused for now; re-add `characters: newProduct.characters` to show them again.
     video: newProduct.video,
   },
 ];

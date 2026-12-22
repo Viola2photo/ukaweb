@@ -2034,3 +2034,11 @@
   font-weight: 700;
   color: var(--primary-dark);
 }
+
+.prices .price-big {
+  align-self: end;
+}
+.prices .price-big b {
+  font-size: 42px;
+  color: var(--primary);
+}

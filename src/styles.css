@@ -866,26 +866,19 @@
   display: flex;
   justify-content: center;
 }
-.story-photo .arch {
-  position: absolute;
-  inset: 8% 4% 0;
-  border-radius: 50% 50% 28px 28px;
-}
-.story-photo img.chef {
+.story-video {
   position: relative;
-  width: min(380px, 90%);
-  height: 540px;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 200px 200px 28px 28px;
-  border: 3px solid var(--ink);
-  background: #fff;
+  width: min(300px, 88%);
+}
+.story-video .fb-cover,
+.story-video .store-video {
+  box-shadow: 8px 8px 0 var(--ink);
 }
 .story-photo img.sticker {
   position: absolute;
-  right: -4%;
+  right: -2%;
   bottom: -36px;
-  width: clamp(150px, 18vw, 230px);
+  width: clamp(110px, 13vw, 160px);
   height: auto;
   filter: drop-shadow(6px 8px 0 rgb(35 24 21/0.35));
 }
@@ -1359,9 +1352,6 @@
   }
   .regions {
     grid-template-columns: 1fr;
-  }
-  .story-photo img.chef {
-    height: 440px;
   }
   .site-footer {
     padding-bottom: 96px;
@@ -2008,4 +1998,15 @@
   margin: 6px 0 0;
   font-size: 15px;
   line-height: 1.8;
+}
+
+.philosophy-chef {
+  display: block;
+  width: min(340px, 100%);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  margin-top: 28px;
+  border-radius: 24px;
+  border: 3px solid var(--gold);
 }

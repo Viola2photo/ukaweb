@@ -311,6 +311,14 @@ export const franchiseVideo = {
   title: "鱈魚大叔加盟方案完整說明影片",
 } as const;
 
+// Two-year anniversary video shown in the brand story section.
+export const anniversaryVideo = {
+  facebookUrl: "https://www.facebook.com/reel/1662583499223829/",
+  cover: img("video-anniversary.jpg"),
+  coverAlt: "烏卡港鱈魚大叔兩周年：大叔感恩，一路相挺",
+  title: "烏卡港鱈魚大叔兩周年影片",
+} as const;
+
 export const franchiseFootnote =
   "開業時程依實際準備情形；付款日期與合作內容以正式契約為準。首批貨品金額為可銷售金額說明，實際營收與獲利依經營情形而定。";
 

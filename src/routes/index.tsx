@@ -16,6 +16,7 @@ import {
   menuDownload,
   menuTip,
   philosophy,
+  anniversaryVideo,
   creed,
   cashPlan,
   existingBusiness,
@@ -513,13 +514,15 @@ function Index() {
         <section id="story" className="section">
           <div className="container-brand two">
             <div className="story-photo">
-              <div className="arch wave" aria-hidden="true" />
-              <img
-                className="chef"
-                src={brandImages.chef}
-                alt="身穿黑色廚師服、端著鱈魚料理微笑的鱈魚大叔"
-                loading="lazy"
-              />
+              <div className="story-video">
+                <FacebookVideo
+                  url={anniversaryVideo.facebookUrl}
+                  cover={anniversaryVideo.cover}
+                  coverAlt={anniversaryVideo.coverAlt}
+                  title={anniversaryVideo.title}
+                  where="brand-story"
+                />
+              </div>
               <img
                 className="sticker bob"
                 src={brandImages.logo}
@@ -553,6 +556,12 @@ function Index() {
                   {philosophy.heading[1]}
                 </h2>
                 <p className="quote">{philosophy.quote}</p>
+                <img
+                  className="philosophy-chef"
+                  src={brandImages.chef}
+                  alt="身穿黑色廚師服、端著鱈魚料理微笑的鱈魚大叔"
+                  loading="lazy"
+                />
               </div>
               <div className="copy">
                 {philosophy.paragraphs.map((paragraph) => (

@@ -668,8 +668,8 @@ export const featuredStores: readonly FeaturedStore[] = [
   {
     slug: "taoyuan-zhongping",
     name: "桃園中平路店",
-    image: img("p-duo.jpg"),
-    imageAlt: "鱈魚大叔冠軍雙拼，鱈花枝與墨魚燒",
+    image: img("store-taoyuan-zhongping.jpg"),
+    imageAlt: "鱈魚大叔在桃園中平路最新加盟點的店面前介紹",
     city: "桃園市",
     district: "桃園區",
     address: "桃園市桃園區中平路109號",

@@ -15,6 +15,7 @@ import {
   mascotGallery,
   menuDownload,
   menuTip,
+  newProduct,
   philosophy,
   anniversaryVideo,
   creed,
@@ -352,6 +353,22 @@ function Index() {
                     {menuDownload.label}
                   </a>
                 </Button>
+              </div>
+              <div className="card new-product rise">
+                <div className="np-text">
+                  <span className="np-tag">{newProduct.tag}</span>
+                  <h3>{newProduct.name}</h3>
+                  <p className="np-price">{newProduct.price}</p>
+                  <p>{newProduct.description}</p>
+                  <p className="np-note">{newProduct.availability}</p>
+                </div>
+                <FacebookVideo
+                  url={newProduct.video.facebookUrl}
+                  cover={newProduct.video.cover}
+                  coverAlt={newProduct.video.coverAlt}
+                  title={newProduct.video.title}
+                  where="new-product"
+                />
               </div>
               <SocialLinks
                 variant="line"

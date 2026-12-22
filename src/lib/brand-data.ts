@@ -158,6 +158,23 @@ export const productVideo = {
   title: "鱈魚大叔產品試吃影片",
 } as const;
 
+// Seasonal or newly launched items that are priced per piece instead of by size.
+export const newProduct = {
+  tag: "新品上市",
+  name: "蒸香大燒邁",
+  price: "一顆 25 元，兩顆起賣 50 元",
+  unitPrice: 25,
+  description:
+    "一顆抵兩顆大小，淋上大叔自己調的基隆風味甜辣醬。有客人試吃完還說：「加醬更好吃！」",
+  availability: "湳雅夜市優先開賣",
+  video: {
+    facebookUrl: "https://www.facebook.com/reel/1166810409156277/",
+    cover: img("video-new-siumai.jpg"),
+    coverAlt: "鱈魚大叔新品蒸香大燒邁，一顆 25 元，湳雅夜市優先開賣",
+    title: "鱈魚大叔新品蒸香大燒邁影片",
+  },
+} as const;
+
 export const priceSizes = ["小份", "大份", "特大"] as const;
 export const menuTip = "人氣 No.1 冠軍雙拼推薦吃法：芥末沙拉搭微辣「黯然銷粉」，再加酸甜酸黃瓜。";
 
@@ -336,6 +353,10 @@ export const faq = [
   {
     q: "鱈魚大叔有哪些口味可以選？",
     a: `${flavorNote}口味有：${flavorSummary}。人氣推薦吃法是芥末沙拉搭配微辣的黯然銷粉，再加酸甜黃瓜碎。`,
+  },
+  {
+    q: "蒸香大燒邁是什麼？哪裡買得到？",
+    a: `${newProduct.name}是鱈魚大叔的新品，${newProduct.description}${newProduct.price}。目前${newProduct.availability}，其他點位出發前歡迎先聯絡確認。`,
   },
   {
     q: "哪裡可以吃到鱈魚大叔？",

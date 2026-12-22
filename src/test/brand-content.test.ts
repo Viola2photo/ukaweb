@@ -10,6 +10,7 @@ import {
   noFees,
   contact,
   faq,
+  newProduct,
   existingBusiness,
   creed,
   flashStalls,
@@ -196,5 +197,13 @@ describe("short-hours stall", () => {
     expect(featuredStores.find((s) => s.slug === "taoyuan-zhongping")?.hours).toBe(
       "營業時間 15:00–20:00",
     );
+  });
+});
+
+describe("new product", () => {
+  it("lists 蒸香大燒邁 at 25 per piece and in the FAQ", () => {
+    expect(newProduct.name).toBe("蒸香大燒邁");
+    expect(newProduct.unitPrice).toBe(25);
+    expect(faq.find((i) => i.q.includes("蒸香大燒邁"))?.a).toContain("兩顆起賣 50 元");
   });
 });

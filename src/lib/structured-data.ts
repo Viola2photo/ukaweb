@@ -1,5 +1,6 @@
 import {
   company,
+  newProduct,
   products,
   contact,
   faq,
@@ -10,7 +11,7 @@ import {
   type FeaturedStore,
 } from "@/lib/brand-data";
 
-const allPrices = products.flatMap((p) => [...p.prices]);
+const allPrices = [...products.flatMap((p) => [...p.prices]), newProduct.unitPrice];
 export const priceRange = `NT$${Math.min(...allPrices)}–NT$${Math.max(...allPrices)}`;
 export const hubUrl = `${siteUrl}stores`;
 
